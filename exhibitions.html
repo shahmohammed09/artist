@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exhibitions | Evelyn Reed - Shows & Events</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary: #2a0d2d;
+            --secondary: #e6d3a3;
+            --accent: #c93a5a;
+            --light: #f8f5f0;
+            --dark: #1a1a1a;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --border: 1px solid rgba(230, 211, 163, 0.2);
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--light);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--accent);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            font-size: 3rem;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: var(--light);
+            border: 2px solid var(--primary);
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 14px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--primary);
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            background: rgba(248, 245, 240, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover:after,
+        nav ul li a.active:after {
+            width: 100%;
+        }
+
+        /* Exhibitions Hero Section */
+        .exhibitions-hero {
+            margin-top: 80px;
+            padding: 100px 0 60px;
+            background: linear-gradient(135deg, rgba(42, 13, 45, 0.95), rgba(201, 58, 90, 0.9)), url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3') center/cover;
+            color: white;
+            text-align: center;
+        }
+
+        .exhibitions-hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .exhibitions-hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Current Exhibition Section */
+        .current-exhibition {
+            background: white;
+            padding: 100px 0;
+        }
+
+        .current-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .current-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .current-image img {
+            width: 100%;
+            display: block;
+        }
+
+        .exhibition-badge {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            background: var(--accent);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .current-info h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .exhibition-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 30px 0;
+            padding: 25px;
+            background: var(--light);
+            border-left: 4px solid var(--accent);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .meta-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .meta-text strong {
+            display: block;
+            color: var(--primary);
+            margin-bottom: 3px;
+        }
+
+        /* Upcoming Exhibitions Section */
+        .upcoming-exhibitions {
+            background: linear-gradient(135deg, rgba(230, 211, 163, 0.1), transparent);
+        }
+
+        .upcoming-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .upcoming-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .upcoming-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .upcoming-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .upcoming-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .upcoming-card:hover .upcoming-image img {
+            transform: scale(1.1);
+        }
+
+        .upcoming-date {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .upcoming-date .day {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .upcoming-date .month {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .upcoming-info {
+            padding: 30px;
+        }
+
+        .upcoming-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .upcoming-location {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        /* Past Exhibitions Timeline */
+        .past-exhibitions {
+            background: white;
+            padding: 100px 0;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--secondary);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 40px 0;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 40px;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 40px;
+        }
+
+        .timeline-content {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 50px;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -10px;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .timeline-content p {
+            margin-bottom: 15px;
+        }
+
+        .timeline-content .date {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        /* Footer Styles */
+        footer {
+            background: var(--dark);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 60px 0 30px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--light);
+            margin-bottom: 20px;
+        }
+
+        .footer-logo span {
+            color: var(--accent);
+        }
+
+        .footer-about p {
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-links h3 {
+            color: var(--light);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .current-content {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline:before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 60px;
+            }
+
+            .timeline-dot {
+                left: -10px !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .exhibitions-hero h1 {
+                font-size: 3rem;
+            }
+
+            .exhibitions-hero p {
+                font-size: 1.1rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+                font-size: 24px;
+                cursor: pointer;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                margin-bottom: 40px;
+            }
+
+            .section-title:after {
+                width: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">ART<span>REED</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="exhibitions.html" class="active">Exhibitions</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Exhibitions Hero Section -->
+    <section class="exhibitions-hero">
+        <div class="container">
+            <h1>Exhibitions & Events</h1>
+            <p>Explore my exhibition history and upcoming shows where my work has been and will be featured in galleries around the world.</p>
+        </div>
+    </section>
+
+    <!-- Current Exhibition Section -->
+    <section class="current-exhibition">
+        <div class="container">
+            <h2 class="section-title">Current Exhibition</h2>
+            <div class="current-content">
+                <div class="current-image">
+                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3" alt="Current Exhibition">
+                    <div class="exhibition-badge">Now Showing</div>
+                </div>
+                <div class="current-info">
+                    <h2>Echoes of Silence</h2>
+                    <p>A solo exhibition featuring my latest collection of abstract works exploring the concept of silence in visual form. This series represents a significant evolution in my artistic practice, blending traditional techniques with contemporary concepts.</p>
+
+                    <div class="exhibition-meta">
+                        <div class="meta-item">
+                            <div class="meta-icon">📅</div>
+                            <div class="meta-text">
+                                <strong>Dates</strong>
+                                <span>June 15 - August 30, 2023</span>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-icon">📍</div>
+                            <div class="meta-text">
+                                <strong>Location</strong>
+                                <span>Greenwich Art Space, New York</span>
+                            </div>
+                        </div>
+                        <div class="meta-item">
+                            <div class="meta-icon">🕒</div>
+                            <div class="meta-text">
+                                <strong>Hours</strong>
+                                <span>Tue-Sat: 11am-7pm, Sun: 12pm-5pm</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#" class="btn">View Exhibition Details</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Exhibitions Section -->
+    <section class="upcoming-exhibitions">
+        <div class="container">
+            <h2 class="section-title">Upcoming Exhibitions</h2>
+            <div class="upcoming-grid">
+                <!-- Exhibition 1 -->
+                <div class="upcoming-card">
+                    <div class="upcoming-image">
+                        <img src="assets/paint.jpg" alt="Contemporary Voices">
+                        <div class="upcoming-date">
+                            <span class="day">12</span>
+                            <span class="month">Oct</span>
+                        </div>
+                    </div>
+                    <div class="upcoming-info">
+                        <h3>Contemporary Voices</h3>
+                        <div class="upcoming-location">
+                            <span>📍</span>
+                            <span>London Contemporary Gallery, UK</span>
+                        </div>
+                        <p>A group exhibition featuring 12 international artists exploring contemporary themes through various mediums.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+
+                <!-- Exhibition 2 -->
+                <div class="upcoming-card">
+                    <div class="upcoming-image">
+                        <img src="assets/urban.jpeg" alt="Urban Landscapes">
+                        <div class="upcoming-date">
+                            <span class="day">05</span>
+                            <span class="month">Nov</span>
+                        </div>
+                    </div>
+                    <div class="upcoming-info">
+                        <h3>Urban Landscapes</h3>
+                        <div class="upcoming-location">
+                            <span>📍</span>
+                            <span>ArtSpace Los Angeles, USA</span>
+                        </div>
+                        <p>An exhibition exploring cityscapes through different mediums, featuring my photography series "Urban Reflections".</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+
+                <!-- Exhibition 3 -->
+                <div class="upcoming-card">
+                    <div class="upcoming-image">
+                        <img src="assets/winter.jpeg" alt="Art Fair">
+                        <div class="upcoming-date">
+                            <span class="day">18</span>
+                            <span class="month">Dec</span>
+                        </div>
+                    </div>
+                    <div class="upcoming-info">
+                        <h3>Winter Art Fair</h3>
+                        <div class="upcoming-location">
+                            <span>📍</span>
+                            <span>Paris Art Fair, France</span>
+                        </div>
+                        <p>An international art fair featuring emerging and established artists from around the world.</p>
+                        <a href="#" class="btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Past Exhibitions Section -->
+    <section class="past-exhibitions">
+        <div class="container">
+            <h2 class="section-title">Past Exhibitions</h2>
+            <div class="timeline">
+                <!-- Exhibition 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-dot"></div>
+                        <div class="date">June 2023</div>
+                        <h3>"Echoes of Silence" - Solo Exhibition</h3>
+                        <p>Greenwich Art Space, New York City</p>
+                        <p>Featured 15 new works exploring the concept of silence in visual form. The exhibition received critical acclaim from ArtForum and The New York Times.</p>
+                    </div>
+                </div>
+
+                <!-- Exhibition 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-dot"></div>
+                        <div class="date">March 2023</div>
+                        <h3>"Contemporary Voices" Group Show</h3>
+                        <p>London Contemporary Gallery, UK</p>
+                        <p>Selected among 12 international artists for this prestigious group exhibition. My piece "Fractured Reality" was highlighted by curator Sarah Johnson.</p>
+                    </div>
+                </div>
+
+                <!-- Exhibition 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-dot"></div>
+                        <div class="date">November 2022</div>
+                        <h3>"Urban Landscapes" Exhibition</h3>
+                        <p>ArtSpace Los Angeles, USA</p>
+                        <p>My photography series "Urban Reflections" was featured alongside 8 other artists exploring cityscapes through different mediums.</p>
+                    </div>
+                </div>
+
+                <!-- Exhibition 4 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-dot"></div>
+                        <div class="date">May 2022</div>
+                        <h3>"Nature's Pulse" Solo Exhibition</h3>
+                        <p>San Francisco Museum of Modern Art</p>
+                        <p>My first solo exhibition featuring 20 pieces exploring the relationship between nature and human emotion through abstract forms.</p>
+                    </div>
+                </div>
+
+                <!-- Exhibition 5 -->
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-dot"></div>
+                        <div class="date">January 2022</div>
+                        <h3>"Emerging Artists Showcase"</h3>
+                        <p>Paris Art Fair, France</p>
+                        <p>Featured in this international showcase that introduced my work to European collectors and curators for the first time.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="footer-logo">ART<span>REED</span></div>
+                    <p>Contemporary visual artist exploring the emotional landscapes of human experience through abstract expressionism and mixed media techniques.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram">IG</a>
+                        <a href="#" aria-label="Twitter">TW</a>
+                        <a href="#" aria-label="Facebook">FB</a>
+                        <a href="#" aria-label="Pinterest">PN</a>
+                        <a href="#" aria-label="LinkedIn">LI</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="exhibitions.html">Exhibitions</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                        <li><a href="#">Copyright Notice</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Evelyn Reed. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.padding = '12px 0';
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.padding = '20px 0';
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.05)';
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const nav = document.querySelector('nav ul');
+
+        mobileMenu.addEventListener('click', function() {
+            nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', function() {
+                nav.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

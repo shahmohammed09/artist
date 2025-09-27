@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Evelyn Reed - Art Collection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Same base styles as before */
+        :root {
+            --primary: #2a0d2d;
+            --secondary: #e6d3a3;
+            --accent: #c93a5a;
+            --light: #f8f5f0;
+            --dark: #1a1a1a;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --border: 1px solid rgba(230, 211, 163, 0.2);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        a {
+            text-decoration: none;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        a:hover {
+            color: var(--accent);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            font-size: 3rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            background: rgba(248, 245, 240, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover:after,
+        nav ul li a.active:after {
+            width: 100%;
+        }
+        
+        /* Gallery Hero */
+        .gallery-hero {
+            margin-top: 80px;
+            padding: 100px 0 60px;
+            background: linear-gradient(135deg, rgba(42, 13, 45, 0.95), rgba(201, 58, 90, 0.9)), url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3') center/cover;
+            color: white;
+            text-align: center;
+        }
+        
+        .gallery-hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .gallery-hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Filter Tabs */
+        .filter-section {
+            background: white;
+            padding: 40px 0;
+            position: sticky;
+            top: 80px;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-tab {
+            padding: 12px 30px;
+            background: var(--light);
+            border: 2px solid var(--secondary);
+            border-radius: 30px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .filter-tab:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent);
+            transition: var(--transition);
+            z-index: -1;
+        }
+        
+        .filter-tab:hover,
+        .filter-tab.active {
+            color: white;
+            border-color: var(--accent);
+        }
+        
+        .filter-tab:hover:before,
+        .filter-tab.active:before {
+            left: 0;
+        }
+        
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 60px 0;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            background: white;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .gallery-image {
+            height: 400px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .gallery-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover .gallery-image img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 50%, rgba(42, 13, 45, 0.9));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-overlay h3 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .gallery-overlay p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 5px;
+        }
+        
+        .gallery-info {
+            padding: 25px;
+        }
+        
+        .gallery-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .gallery-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+        
+        .gallery-year {
+            color: var(--accent);
+            font-weight: 700;
+        }
+        
+        .gallery-medium {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .gallery-price {
+            background: var(--light);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        /* Featured Collection */
+        .featured-collection {
+            background: linear-gradient(135deg, rgba(230, 211, 163, 0.1), transparent);
+            padding: 100px 0;
+        }
+        
+        .featured-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            grid-template-rows: repeat(2, 300px);
+            gap: 20px;
+        }
+        
+        .featured-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+        
+        .featured-item:first-child {
+            grid-row: span 2;
+        }
+        
+        .featured-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .featured-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .featured-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(42, 13, 45, 0.9), transparent);
+            padding: 30px;
+            color: white;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+        
+        .featured-item:hover .featured-overlay {
+            transform: translateY(0);
+        }
+        
+        .featured-overlay h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Collection Categories */
+        .collections {
+            background: white;
+            padding: 100px 0;
+        }
+        
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .collection-card {
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .collection-image {
+            height: 250px;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .collection-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .collection-card:hover .collection-image img {
+            transform: scale(1.1);
+        }
+        
+        .collection-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        
+        .collection-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .collection-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .collection-link {
+            display: inline-block;
+            color: var(--accent);
+            font-weight: 700;
+            position: relative;
+            padding-right: 20px;
+        }
+        
+        .collection-link:after {
+            content: '→';
+            position: absolute;
+            right: 0;
+            transition: var(--transition);
+        }
+        
+        .collection-card:hover .collection-link:after {
+            right: -5px;
+        }
+        
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            padding: 40px;
+            overflow-y: auto;
+        }
+        
+        .lightbox.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .lightbox-content {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .lightbox-image {
+            background: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 600px;
+        }
+        
+        .lightbox-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .lightbox-info {
+            padding: 40px;
+            overflow-y: auto;
+            max-height: 600px;
+        }
+        
+        .lightbox-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .artwork-details {
+            margin: 30px 0;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .detail-label {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .artwork-description {
+            margin: 30px 0;
+            line-height: 1.8;
+        }
+        
+        .artwork-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border: 2px solid var(--primary);
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn:hover {
+            background: transparent;
+            color: var(--primary);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .close-lightbox {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 24px;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+        
+        .close-lightbox:hover {
+            background: var(--accent);
+            color: white;
+            transform: rotate(90deg);
+        }
+        
+        /* Virtual Tour */
+        .virtual-tour {
+            background: var(--dark);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .virtual-tour h2 {
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .virtual-tour p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+        
+        .tour-preview {
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        .tour-preview img {
+            width: 100%;
+            display: block;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--light);
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo span {
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links h3 {
+            color: var(--light);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links ul li a {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .footer-links ul li a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .featured-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(4, 300px);
+            }
+            
+            .featured-item:first-child {
+                grid-row: span 1;
+            }
+            
+            .lightbox-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-hero h1 {
+                font-size: 3rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">ART<span>REED</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="gallery.html" class="active">Gallery</a></li>
+                    <li><a href="exhibitions.html">Exhibitions</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Gallery Hero -->
+    <section class="gallery-hero">
+        <div class="container">
+            <h1>Art Gallery</h1>
+            <p>Explore my complete collection of paintings, sculptures, and mixed media artworks</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-tabs">
+                <div class="filter-tab active">All Works</div>
+                <div class="filter-tab">Paintings</div>
+                <div class="filter-tab">Mixed Media</div>
+                <div class="filter-tab">Digital Art</div>
+                <div class="filter-tab">Sculptures</div>
+                <div class="filter-tab">Available</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Collection -->
+    <section class="featured-collection">
+        <div class="container">
+            <h2 class="section-title">Featured Collection</h2>
+            <div class="featured-grid">
+                <div class="featured-item">
+                    <img src="assets/abstract.jpeg" alt="Featured Artwork 1">
+                    <div class="featured-overlay">
+                        <h3>Echoes of Silence</h3>
+                        <p>Oil on canvas, 60"x48"</p>
+                        <p>Part of the 2023 solo exhibition</p>
+                    </div>
+                </div>
+                <div class="featured-item">
+                    <img src="assets/urban.jpeg" alt="Featured Artwork 2">
+                    <div class="featured-overlay">
+                        <h3>Urban Dreams</h3>
+                        <p>Mixed media, 36"x36"</p>
+                    </div>
+                </div>
+                <div class="featured-item">
+                    <img src="assets/vision.jpg" alt="Featured Artwork 3">
+                    <div class="featured-overlay">
+                        <h3>Color Symphony</h3>
+                        <p>Acrylic on wood, 40"x30"</p>
+                    </div>
+                </div>
+                <div class="featured-item">
+                    <img src="assets/nature.jpeg" alt="Featured Artwork 4">
+                    <div class="featured-overlay">
+                        <h3>Abstract Motion</h3>
+                        <p>Digital print, 48"x36"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Gallery Grid -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Complete Works</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="assets/abstract.jpeg" alt="Artwork 1">
+                        <div class="gallery-overlay">
+                            <h3>Ethereal Landscape</h3>
+                            <p>Oil on canvas</p>
+                            <p>48" x 36"</p>
+                        </div>
+                    </div>
+                    <div class="gallery-info">
+                        <h3>Ethereal Landscape</h3>
+                        <div class="gallery-meta">
+                            <span class="gallery-year">2023</span>
+                            <span class="gallery-medium">Oil on canvas</span>
+                            <span class="gallery-price">$12,000</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="assets/fractured.jpg" alt="Artwork 2">
+                        <div class="gallery-overlay">
+                            <h3>Urban Reflections</h3>
+                            <p>Mixed media</p>
+                            <p>36" x 36"</p>
+                        </div>
+                    </div>
+                    <div class="gallery-info">
+                        <h3>Urban Reflections</h3>
+                        <div class="gallery-meta">
+                            <span class="gallery-year">2023</span>
+                            <span class="gallery-medium">Mixed media</span>
+                            <span class="gallery-price">$8,500</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="assets/gallery.jpeg" alt="Artwork 3">
+                        <div class="gallery-overlay">
+                            <h3>Emotional Depths</h3>
+                            <p>Acrylic on canvas</p>
+                            <p>40" x 30"</p>
+                        </div>
+                    </div>
+                    <div class="gallery-info">
+                        <h3>Emotional Depths</h3>
+                        <div class="gallery-meta">
+                            <span class="gallery-year">2022</span>
+                            <span class="gallery-medium">Acrylic</span>
+                            <span class="gallery-price">$9,000</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="assets/exhibition.jpeg" alt="Artwork 4">
+                        <div class="gallery-overlay">
+                            <h3>Fractured Reality</h3>
+                            <p>Digital art</p>
+                            <p>48" x 48"</p>
+                        </div>
+                    </div>
+                    <div class="gallery-info">
+                        <h3>Fractured Reality</h3>
+                        <div class="gallery-meta">
+                            <span class="gallery-year">2022</span>
+                            <span class="gallery-medium">Digital</span>
+                            <span class="gallery-price">SOLD</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="assets/emotional.jpg" alt="Artwork 5">
+                        <div class="gallery-overlay">
+                            <h3>Nature's Whisper</h3>
+                            <p>Watercolor</p>
+                            <p>24" x 36"</p>
+                        </div>
+                    </div>
+                    <div class="gallery-info">
+                        <h3>Nature's Whisper</h3>
+                        <div class="gallery-meta">
+                            <span class="gallery-year">2021</span>
+                            <span class="gallery-medium">Watercolor</span>
+                            <span class="gallery-price">$6,500</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="assets/creative.jpeg" alt="Artwork 6">
+                        <div class="gallery-overlay">
+                            <h3>Cosmic Dance</h3>
+                            <p>Oil on wood</p>
+                            <p>36" x 48"</p>
+                        </div>
+                    </div>
+                    <div class="gallery-info">
+                        <h3>Cosmic Dance</h3>
+                        <div class="gallery-meta">
+                            <span class="gallery-year">2023</span>
+                            <span class="gallery-medium">Oil on wood</span>
+                            <span class="gallery-price">$11,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection Categories -->
+    <section class="collections">
+        <div class="container">
+            <h2 class="section-title">Browse by Collection</h2>
+            <div class="collection-grid">
+                <div class="collection-card">
+                    <div class="collection-image">
+                        <img src="assets/abstract.jpeg" alt="Abstract Series">
+                        <span class="collection-badge">15 Works</span>
+                    </div>
+                    <h3>Abstract Series</h3>
+                    <p>Exploring form and color through abstract expressionism</p>
+                    <a href="#" class="collection-link">View Collection</a>
+                </div>
+                
+                <div class="collection-card">
+                    <div class="collection-image">
+                        <img src="assets/nature.jpeg" alt="Urban Landscapes">
+                        <span class="collection-badge">12 Works</span>
+                    </div>
+                    <h3>Urban Landscapes</h3>
+                    <p>City life through an artistic lens</p>
+                    <a href="#" class="collection-link">View Collection</a>
+                </div>
+                
+                <div class="collection-card">
+                    <div class="collection-image">
+                        <img src="assets/urban.jpeg" alt="Nature Studies">
+                        <span class="collection-badge">18 Works</span>
+                    </div>
+                    <h3>Nature Studies</h3>
+                    <p>Organic forms and natural beauty</p>
+                    <a href="#" class="collection-link">View Collection</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Virtual Tour -->
+    <section class="virtual-tour">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Virtual Studio Tour</h2>
+            <p>Step inside my creative space and see where the magic happens</p>
+            <a href="#" class="btn" style="background: white; color: var(--primary);">Take Virtual Tour</a>
+            <div class="tour-preview" style="margin-top: 50px;">
+                <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3" alt="Studio Tour">
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox (Hidden by default) -->
+    <div class="lightbox">
+        <span class="close-lightbox">×</span>
+        <div class="lightbox-content">
+            <div class="lightbox-image">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3" alt="Artwork Detail">
+            </div>
+            <div class="lightbox-info">
+                <h2>Ethereal Landscape</h2>
+                <div class="artwork-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Year</span>
+                        <span>2023</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Medium</span>
+                        <span>Oil on canvas</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Dimensions</span>
+                        <span>48" x 36" (122cm x 91cm)</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Price</span>
+                        <span>$12,000</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Status</span>
+                        <span>Available</span>
+                    </div>
+                </div>
+                <div class="artwork-description">
+                    <h3>About this piece</h3>
+                    <p>This work explores the boundaries between reality and imagination, using layers of translucent paint to create depth and movement. The piece invites viewers to lose themselves in the abstract landscape, finding their own meaning within the colors and forms.</p>
+                    <p>Part of my 2023 "Echoes of Silence" exhibition, this painting represents a turning point in my artistic journey, incorporating new techniques developed during my recent residency in Japan.</p>
+                </div>
+                <div class="artwork-actions">
+                    <button class="btn">Inquire About This Piece</button>
+                    <button class="btn btn-outline">Add to Wishlist</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="footer-logo">ART<span>REED</span></div>
+                    <p>Contemporary visual artist exploring emotional landscapes.</p>
+                    <div class="social-links">
+                        <a href="#">IG</a>
+                        <a href="#">TW</a>
+                        <a href="#">FB</a>
+                        <a href="#">PI</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="exhibitions.html">Exhibitions</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Commission Work</a></li>
+                        <li><a href="#">Art Consultation</a></li>
+                        <li><a href="#">Gallery Visits</a></li>
+                        <li><a href="#">Workshops</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Evelyn Reed. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

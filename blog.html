@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Evelyn Reed - Art Insights & Reflections</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Same base styles */
+        :root {
+            --primary: #2a0d2d;
+            --secondary: #e6d3a3;
+            --accent: #c93a5a;
+            --light: #f8f5f0;
+            --dark: #1a1a1a;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --border: 1px solid rgba(230, 211, 163, 0.2);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--light);
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        a {
+            text-decoration: none;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        a:hover {
+            color: var(--accent);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            font-size: 3rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: var(--light);
+            border: 2px solid var(--primary);
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 14px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: transparent;
+            color: var(--primary);
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            background: rgba(248, 245, 240, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover:after,
+        nav ul li a.active:after {
+            width: 100%;
+        }
+        
+        /* Page Hero */
+        .blog-hero {
+            margin-top: 80px;
+            padding: 100px 0 60px;
+            background: linear-gradient(135deg, rgba(42, 13, 45, 0.95), rgba(201, 58, 90, 0.9)), url('https://images.unsplash.com/photo-1511671782779-c97d3d27a0d4?ixlib=rb-4.0.3') center/cover;
+            color: white;
+            text-align: center;
+        }
+        
+        .blog-hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .blog-hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Blog Posts Grid */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .blog-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            border: var(--border);
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .blog-img {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .blog-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .blog-card:hover .blog-img img {
+            transform: scale(1.1);
+        }
+        
+        .blog-category {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .blog-content {
+            padding: 30px;
+        }
+        
+        .blog-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #777;
+        }
+        
+        .blog-meta span {
+            display: flex;
+            align-items: center;
+        }
+        
+        .blog-meta span:after {
+            content: '•';
+            margin: 0 8px;
+        }
+        
+        .blog-meta span:last-child:after {
+            content: none;
+        }
+        
+        .blog-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .read-more {
+            display: inline-block;
+            margin-top: 15px;
+            font-weight: 700;
+            color: var(--accent);
+            position: relative;
+            padding-right: 15px;
+        }
+        
+        .read-more:after {
+            content: '→';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: var(--transition);
+        }
+        
+        .read-more:hover:after {
+            right: -5px;
+        }
+        
+        /* Newsletter Section */
+        .newsletter {
+            background: linear-gradient(135deg, rgba(230, 211, 163, 0.1), transparent);
+            padding: 80px 0;
+        }
+        
+        .newsletter-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .newsletter-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .newsletter-content p {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Lato', sans-serif;
+            font-size: 16px;
+        }
+        
+        .newsletter-form button {
+            padding: 12px 25px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .newsletter-form button:hover {
+            background: var(--primary);
+        }
+        
+        /* Recent Posts Sidebar */
+        .sidebar {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+        
+        .sidebar-section {
+            margin-bottom: 40px;
+        }
+        
+        .sidebar-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .sidebar-section h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent);
+        }
+        
+        .recent-posts {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .recent-post {
+            display: flex;
+            gap: 15px;
+            padding: 15px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+        
+        .recent-post:hover {
+            transform: translateX(5px);
+            border-color: var(--accent);
+        }
+        
+        .recent-post-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .recent-post-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .recent-post-content {
+            flex: 1;
+        }
+        
+        .recent-post-content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+        
+        .recent-post-date {
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .category {
+            background: var(--light);
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 14px;
+            transition: var(--transition);
+        }
+        
+        .category:hover {
+            background: var(--accent);
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--light);
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo span {
+            color: var(--accent);
+        }
+        
+        .footer-about p {
+            margin-bottom: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links h3 {
+            color: var(--light);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+        }
+        
+        .footer-links ul li a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .blog-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: static;
+                margin-top: 40px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .blog-hero h1 {
+                font-size: 3rem;
+            }
+            
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .blog-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                margin-bottom: 40px;
+            }
+            
+            .section-title:after {
+                width: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">ART<span>REED</span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="exhibitions.html">Exhibitions</a></li>
+                    <li><a href="blog.html" class="active">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="blog-hero">
+        <div class="container">
+            <h1>Art Journal</h1>
+            <p>Insights, reflections, and stories from my creative journey as a contemporary visual artist.</p>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="section">
+        <div class="container">
+            <div class="blog-layout" style="display: grid; grid-template-columns: 2fr 1fr; gap: 40px;">
+                <div>
+                    <h2 class="section-title">Latest Articles</h2>
+                    <div class="blog-grid">
+                        <div class="blog-card">
+                            <div class="blog-img">
+                                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a0d4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Art Technique">
+                                <div class="blog-category">Technique</div>
+                            </div>
+                            <div class="blog-content">
+                                <div class="blog-meta">
+                                    <span>June 15, 2023</span>
+                                    <span>By Evelyn Reed</span>
+                                </div>
+                                <h3>The Power of Negative Space in Abstract Art</h3>
+                                <p>How empty space can be as powerful as filled space in creating emotional depth and visual interest in abstract compositions.</p>
+                                <a href="#" class="read-more">Read More</a>
+                            </div>
+                        </div>
+                        
+                        <div class="blog-card">
+                            <div class="blog-img">
+                                <img src="https://images.unsplash.com/photo-1529333166437-57d57e0d4f75?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Creative Process">
+                                <div class="blog-category">Process</div>
+                            </div>
+                            <div class="blog-content">
+                                <div class="blog-meta">
+                                    <span>May 2, 2023</span>
+                                    <span>By Evelyn Reed</span>
+                                </div>
+                                <h3>My Studio Routine: Finding Inspiration in Chaos</h3>
+                                <p>How I structure my creative time, the importance of experimentation, and why chaos is essential to my artistic process.</p>
+                                <a href="#" class="read-more">Read More</a>
+                            </div>
+                        </div>
+                        
+                        <div class="blog-card">
+                            <div class="blog-img">
+                                <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Art Critique">
+                                <div class="blog-category">Critique</div>
+                            </div>
+                            <div class="blog-content">
+                                <div class="blog-meta">
+                                    <span>April 18, 2023</span>
+                                    <span>By Evelyn Reed</span>
+                                </div>
+                                <h3>Decoding Contemporary Art: What Lies Beneath the Surface</h3>
+                                <p>How to look beyond the surface of contemporary art to understand the deeper meanings, techniques, and cultural contexts.</p>
+                                <a href="#" class="read-more">Read More</a>
+                            </div>
+                        </div>
+                        
+                        <div class="blog-card">
+                            <div class="blog-img">
+                                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Artist Interview">
+                                <div class="blog-category">Interview</div>
+                            </div>
+                            <div class="blog-content">
+                                <div class="blog-meta">
+                                    <span>March 10, 2023</span>
+                                    <span>By Evelyn Reed</span>
+                                </div>
+                                <h3>Conversations with Fellow Artists: The Creative Community</h3>
+                                <p>Insights from interviews with fellow artists about collaboration, inspiration, and building a supportive creative community.</p>
+                                <a href="#" class="read-more">Read More</a>
+                            </div>
+                        </div>
+                        
+                        <div class="blog-card">
+                            <div class="blog-img">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Material Exploration">
+                                <div class="blog-category">Materials</div>
+                            </div>
+                            <div class="blog-content">
+                                <div class="blog-meta">
+                                    <span>February 5, 2023</span>
+                                    <span>By Evelyn Reed</span>
+                                </div>
+                                <h3>Exploring Unconventional Materials in Contemporary Art</h3>
+                                <p>My journey experimenting with non-traditional materials like recycled objects, natural elements, and digital media in my artwork.</p>
+                                <a href="#" class="read-more">Read More</a>
+                            </div>
+                        </div>
+                        
+                        <div class="blog-card">
+                            <div class="blog-img">
+                                <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa63a13?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Art Business">
+                                <div class="blog-category">Business</div>
+                            </div>
+                            <div class="blog-content">
+                                <div class="blog-meta">
+                                    <span>January 15, 2023</span>
+                                    <span>By Evelyn Reed</span>
+                                </div>
+                                <h3>Navigating the Art World: From Studio to Gallery</h3>
+                                <p>Practical advice on building relationships with galleries, pricing your work, and establishing yourself as a professional artist.</p>
+                                <a href="#" class="read-more">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sidebar">
+                    <div class="sidebar-section">
+                        <h3>Recent Posts</h3>
+                        <div class="recent-posts">
+                            <div class="recent-post">
+                                <div class="recent-post-img">
+                                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a0d4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Recent Post 1">
+                                </div>
+                                <div class="recent-post-content">
+                                    <h4>The Power of Negative Space</h4>
+                                    <div class="recent-post-date">June 15, 2023</div>
+                                </div>
+                            </div>
+                            
+                            <div class="recent-post">
+                                <div class="recent-post-img">
+                                    <img src="https://images.unsplash.com/photo-1529333166437-57d57e0d4f75?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Recent Post 2">
+                                </div>
+                                <div class="recent-post-content">
+                                    <h4>My Studio Routine</h4>
+                                    <div class="recent-post-date">May 2, 2023</div>
+                                </div>
+                            </div>
+                            
+                            <div class="recent-post">
+                                <div class="recent-post-img">
+                                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Recent Post 3">
+                                </div>
+                                <div class="recent-post-content">
+                                    <h4>Decoding Contemporary Art</h4>
+                                    <div class="recent-post-date">April 18, 2023</div>
+                                </div>
+                            </div>
+                            
+                            <div class="recent-post">
+                                <div class="recent-post-img">
+                                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Recent Post 4">
+                                </div>
+                                <div class="recent-post-content">
+                                    <h4>Conversations with Fellow Artists</h4>
+                                    <div class="recent-post-date">March 10, 2023</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-section">
+                        <h3>Categories</h3>
+                        <div class="categories">
+                            <span class="category">Technique</span>
+                            <span class="category">Process</span>
+                            <span class="category">Critique</span>
+                            <span class="category">Interview</span>
+                            <span class="category">Materials</span>
+                            <span class="category">Business</span>
+                            <span class="category">Inspiration</span>
+                            <span class="category">Exhibitions</span>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-section">
+                        <h3>Subscribe</h3>
+                        <p>Get new articles delivered to your inbox weekly.</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Your email address">
+                            <button type="submit">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Join My Art Community</h2>
+                <p>Subscribe to my newsletter for exclusive insights, behind-the-scenes content, and updates on new exhibitions and artworks.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address">
+                    <button type="submit">Subscribe Now</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="footer-logo">ART<span>REED</span></div>
+                    <p>Contemporary visual artist exploring the emotional landscapes of human experience through abstract expressionism and mixed media techniques.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram">IG</a>
+                        <a href="#" aria-label="Twitter">TW</a>
+                        <a href="#" aria-label="Facebook">FB</a>
+                        <a href="#" aria-label="Pinterest">PN</a>
+                        <a href="#" aria-label="LinkedIn">LI</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="exhibitions.html">Exhibitions</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                        <li><a href="#">Copyright Notice</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Evelyn Reed. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

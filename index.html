@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ART | Evelyn Reed</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --primary: #2a0d2d;
+            --secondary: #e6d3a3;
+            --accent: #c93a5a;
+            --light: #f8f5f0;
+            --dark: #1a1a1a;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --border: 1px solid rgba(230, 211, 163, 0.2);
+        }
+        
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--light);
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="%23e6d3a3"/></svg>') 12 12, auto;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        a {
+            text-decoration: none;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        a:hover {
+            color: var(--accent);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: var(--light);
+            border: 2px solid var(--primary);
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 14px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: transparent;
+            color: var(--primary);
+        }
+        
+        .btn-accent {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            color: var(--accent);
+        }
+        
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            background: rgba(248, 245, 240, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        header.scrolled {
+            padding: 12px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(42, 13, 45, 0.85), rgba(26, 26, 26, 0.9)), url('https://images.unsplash.com/photo-1502806360340-86d59c6b3c57?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') no-repeat center center/cover;
+            z-index: -1;
+        }
+        
+        .hero-content {
+            max-width: 700px;
+            color: var(--light);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero h1 {
+            font-size: 6rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+        
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+        }
+        
+        /* Sections Overview */
+        .sections-overview {
+            background: var(--light);
+        }
+        
+        .overview-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            border: var(--border);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .card:hover .card-img img {
+            transform: scale(1.1);
+        }
+        
+        .card-content {
+            padding: 25px;
+        }
+        
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        
+        .card p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .card-link {
+            display: inline-block;
+            font-weight: 700;
+            color: var(--accent);
+            position: relative;
+            padding-right: 15px;
+        }
+        
+        .card-link:after {
+            content: '→';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: var(--transition);
+        }
+        
+        .card-link:hover:after {
+            right: -5px;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-img {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .about-img img {
+            width: 100%;
+            display: block;
+        }
+        
+        .about-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(42, 13, 45, 0.1), transparent);
+            z-index: 1;
+        }
+        
+        .about-text h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+        }
+        
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .skill {
+            background: var(--light);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 14px;
+            transition: var(--transition);
+        }
+        
+        .skill:hover {
+            background: var(--accent);
+            color: white;
+        }
+        
+        /* Gallery Section */
+        .gallery {
+            background: linear-gradient(135deg, rgba(42, 13, 45, 0.03), rgba(248, 245, 240, 0.8));
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            height: 350px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(42, 13, 45, 0.85);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: var(--transition);
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-overlay h3 {
+            color: white;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+        
+        .gallery-overlay p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+        
+        /* Exhibitions Section */
+        .exhibitions {
+            background: var(--light);
+        }
+        
+        .exhibition-timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .exhibition-timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--accent);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .exhibition-item {
+            position: relative;
+            width: 50%;
+            padding: 30px 0;
+        }
+        
+        .exhibition-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .exhibition-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .exhibition-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            position: relative;
+            border: var(--border);
+        }
+        
+        .exhibition-content::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+        
+        .exhibition-item:nth-child(odd) .exhibition-content::before {
+            right: -10px;
+        }
+        
+        .exhibition-item:nth-child(even) .exhibition-content::before {
+            left: -10px;
+        }
+        
+        .exhibition-date {
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .exhibition-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        /* Blog Section */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .blog-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: var(--border);
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .blog-img {
+            height: 220px;
+            overflow: hidden;
+        }
+        
+        .blog-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .blog-card:hover .blog-img img {
+            transform: scale(1.1);
+        }
+        
+        .blog-content {
+            padding: 25px;
+        }
+        
+        .blog-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #777;
+        }
+        
+        .blog-meta span {
+            display: flex;
+            align-items: center;
+        }
+        
+        .blog-meta span:after {
+            content: '•';
+            margin: 0 8px;
+        }
+        
+        .blog-meta span:last-child:after {
+            content: none;
+        }
+        
+        .blog-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+        
+        .read-more {
+            display: inline-block;
+            margin-top: 15px;
+            font-weight: 700;
+            color: var(--accent);
+            position: relative;
+            padding-right: 15px;
+        }
+        
+        .read-more:after {
+            content: '→';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: var(--transition);
+        }
+        
+        .read-more:hover:after {
+            right: -5px;
+        }
+        
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .contact-details h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .contact-details p {
+            margin-bottom: 5px;
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            border: var(--border);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Lato', sans-serif;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(201, 58, 90, 0.2);
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--light);
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo span {
+            color: var(--accent);
+        }
+        
+        .footer-about p {
+            margin-bottom: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links h3 {
+            color: var(--light);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+        }
+        
+        .footer-links ul li a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .exhibition-timeline::before {
+                left: 30px;
+            }
+            
+            .exhibition-item {
+                width: 100%;
+                left: 0 !important;
+            }
+            
+            .exhibition-item:nth-child(odd) .exhibition-content::before,
+            .exhibition-item:nth-child(even) .exhibition-content::before {
+                left: -10px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 4rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .exhibition-timeline::before {
+                left: 30px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .section-title {
+                margin-bottom: 40px;
+            }
+            
+            .section-title:after {
+                width: 60px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--light);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+        
+        /* Typewriter Effect for Hero */
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid var(--accent);
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: .15em;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--accent) }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">A<span>LEX</span> JOHN</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="exhibitions.html">Exhibitions</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="mobile-menu">☰</div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="typewriter">Alex John</h1>
+                <p>Exploring the intersection of light, shadow, and emotion through contemporary visual art</p>
+                <div class="hero-btns">
+                    <a href="#gallery" class="btn btn-accent">View My Work</a>
+                    <a href="#contact" class="btn">Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sections Overview -->
+    <section class="sections-overview">
+        <div class="container">
+            <h2 class="section-title">Explore My World</h2>
+            <div class="overview-cards">
+                <div class="card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="About Evelyn Reed">
+                    </div>
+                    <div class="card-content">
+                        <h3>About Me</h3>
+                        <p>Discover my artistic journey, influences, and creative philosophy through personal reflections and professional background.</p>
+                        <a href="#about" class="card-link">Learn more</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-img">
+                        <img src="assets/gallery.jpeg" alt="Art Gallery">
+                    </div>
+                    <div class="card-content">
+                        <h3>Gallery</h3>
+                        <p>Explore my curated collection of paintings, sculptures, and digital artworks that showcase my evolving style and techniques.</p>
+                        <a href="#gallery" class="card-link">View Collection</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-img">
+                        <img src="assets/exhibition.jpeg" alt="Exhibitions">
+                    </div>
+                    <div class="card-content">
+                        <h3>Exhibitions</h3>
+                        <p>View my exhibition history, including solo and group shows at prestigious galleries and art spaces worldwide.</p>
+                        <a href="#exhibitions" class="card-link">See Schedule</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-img">
+                        <img src="assets/blog.jpg" alt="Art Blog">
+                    </div>
+                    <div class="card-content">
+                        <h3>Blog</h3>
+                        <p>Read my insights on art techniques, creative processes, and reflections on the contemporary art scene.</p>
+                        <a href="#blog" class="card-link">Read Articles</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-img">
+                        <img src="assets/contact.jpg" alt="Contact">
+                    </div>
+                    <div class="card-content">
+                        <h3>Contact</h3>
+                        <p>Get in touch for commissions, collaborations, or simply to say hello. I'd love to hear from you.</p>
+                        <a href="#contact" class="card-link">Send Message</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-img">
+                        <img src="assets/cv.jpeg" alt="CV">
+                    </div>
+                    <div class="card-content">
+                        <h3>CV & Press</h3>
+                        <p>Download my professional resume and view featured articles, reviews, and interviews about my work.</p>
+                        <a href="#" class="card-link">Download CV</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Evelyn Reed">
+                </div>
+                <div class="about-text">
+                    <h2>Artistic Visionary</h2>
+                    <p>I'm Evelyn Reed, a contemporary visual artist based in New York City. My work explores the emotional landscapes of human experience through abstract expressionism and mixed media techniques.</p>
+                    <p>After graduating from the Rhode Island School of Design, I've exhibited in over 30 solo and group shows worldwide. My pieces are held in private collections across Europe, Asia, and North America.</p>
+                    <p>My creative process is deeply influenced by the interplay of light and shadow, the textures of nature, and the raw emotions of the human condition. I believe art should provoke thought, evoke emotion, and create connections beyond words.</p>
+                    <div class="skills">
+                        <span class="skill">Abstract Expressionism</span>
+                        <span class="skill">Mixed Media</span>
+                        <span class="skill">Oil Painting</span>
+                        <span class="skill">Digital Art</span>
+                        <span class="skill">Sculpture</span>
+                        <span class="skill">Installation Art</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Featured Works</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="assets/abstract.jpeg" alt="Abstract Landscape">
+                    <div class="gallery-overlay">
+                        <h3>Abstract Landscape</h3>
+                        <p>Oil on canvas | 48"x36" | 2023</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/emotional.jpg" alt="Emotional Series">
+                    <div class="gallery-overlay">
+                        <h3>Emotional Series</h3>
+                        <p>Acrylic on wood | 36"x24" | 2022</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/urban.jpeg" alt="Urban Reflections">
+                    <div class="gallery-overlay">
+                        <h3>Urban Reflections</h3>
+                        <p>Photography & digital collage | 40"x30" | 2023</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/nature.jpeg" alt="Nature's Pulse">
+                    <div class="gallery-overlay">
+                        <h3>Nature's Pulse</h3>
+                        <p>Watercolor & ink | 24"x36" | 2021</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/fractured.jpg" alt="Fractured Reality">
+                    <div class="gallery-overlay">
+                        <h3>Fractured Reality</h3>
+                        <p>Mixed media | 48"x48" | 2022</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/vision.jpg" alt="Cosmic Visions">
+                    <div class="gallery-overlay">
+                        <h3>Cosmic Visions</h3>
+                        <p>Acrylic on canvas | 36"x48" | 2023</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exhibitions Section -->
+    <section class="section exhibitions" id="exhibitions">
+        <div class="container">
+            <h2 class="section-title">Exhibition History</h2>
+            <div class="exhibition-timeline">
+                <div class="exhibition-item">
+                    <div class="exhibition-content">
+                        <div class="exhibition-date">June 2023</div>
+                        <h3 class="exhibition-title">"Echoes of Silence" - Solo Exhibition</h3>
+                        <p>Greenwich Art Space, New York City</p>
+                        <p>Featured 15 new works exploring the concept of silence in visual form. The exhibition received critical acclaim from ArtForum and The New York Times.</p>
+                    </div>
+                </div>
+                <div class="exhibition-item">
+                    <div class="exhibition-content">
+                        <div class="exhibition-date">March 2023</div>
+                        <h3 class="exhibition-title">"Contemporary Voices" Group Show</h3>
+                        <p>London Contemporary Gallery, UK</p>
+                        <p>Selected among 12 international artists for this prestigious group exhibition. My piece "Fractured Reality" was highlighted by curator Sarah Johnson.</p>
+                    </div>
+                </div>
+                <div class="exhibition-item">
+                    <div class="exhibition-content">
+                        <div class="exhibition-date">November 2022</div>
+                        <h3 class="exhibition-title">"Urban Landscapes" Exhibition</h3>
+                        <p>ArtSpace Los Angeles, USA</p>
+                        <p>My photography series "Urban Reflections" was featured alongside 8 other artists exploring cityscapes through different mediums.</p>
+                    </div>
+                </div>
+                <div class="exhibition-item">
+                    <div class="exhibition-content">
+                        <div class="exhibition-date">May 2022</div>
+                        <h3 class="exhibition-title">"Nature's Pulse" Solo Exhibition</h3>
+                        <p>San Francisco Museum of Modern Art</p>
+                        <p>My first solo exhibition featuring 20 pieces exploring the relationship between nature and human emotion through abstract forms.</p>
+                    </div>
+                </div>
+                <div class="exhibition-item">
+                    <div class="exhibition-content">
+                        <div class="exhibition-date">January 2022</div>
+                        <h3 class="exhibition-title">"Emerging Artists Showcase"</h3>
+                        <p>Paris Art Fair, France</p>
+                        <p>Featured in this international showcase that introduced my work to European collectors and curators for the first time.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="section" id="blog">
+        <div class="container">
+            <h2 class="section-title">Art Journal</h2>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-img">
+                        <img src="assets/technique.jpeg" alt="Art Technique">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span>June 15, 2023</span>
+                            <span>Art Technique</span>
+                        </div>
+                        <h3>The Power of Negative Space in Abstract Art</h3>
+                        <p>How empty space can be as powerful as filled space in creating emotional depth and visual interest in abstract compositions.</p>
+                        <a href="#" class="read-more">Read More</a>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <div class="blog-img">
+                        <img src="assets/creative.jpeg" alt="Creative Process">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span>May 2, 2023</span>
+                            <span>Creative Process</span>
+                        </div>
+                        <h3>My Studio Routine: Finding Inspiration in Chaos</h3>
+                        <p>How I structure my creative time, the importance of experimentation, and why chaos is essential to my artistic process.</p>
+                        <a href="#" class="read-more">Read More</a>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <div class="blog-img">
+                        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Art Critique">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span>April 18, 2023</span>
+                            <span>Art Critique</span>
+                        </div>
+                        <h3>Decoding Contemporary Art: What Lies Beneath the Surface</h3>
+                        <p>How to look beyond the surface of contemporary art to understand the deeper meanings, techniques, and cultural contexts.</p>
+                        <a href="#" class="read-more">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon"></div>
+                        <div class="contact-details">
+                            <h3>Location</h3>
+                            <p>123 Creative Avenue<br>New York, NY 10001<br>USA</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"></div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>evelyn.reed@artreed.com</p>
+                            <p>hello@artreed.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"></div>
+                        <div class="contact-details">
+                            <h3>Phone</h3>
+                            <p>+1 (212) 555-7890</p>
+                            <p>Available for commissions and collaborations</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"></div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-accent">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="footer-logo">ART<span>REED</span></div>
+                    <p>Contemporary visual artist exploring the emotional landscapes of human experience through abstract expressionism and mixed media techniques.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram">IG</a>
+                        <a href="#" aria-label="Twitter">TW</a>
+                        <a href="#" aria-label="Facebook">FB</a>
+                        <a href="#" aria-label="Pinterest">PN</a>
+                        <a href="#" aria-label="LinkedIn">LI</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#exhibitions">Exhibitions</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                        <li><a href="#">Copyright Notice</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Evelyn Reed. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Mobile menu toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const nav = document.querySelector('nav ul');
+        
+        mobileMenu.addEventListener('click', function() {
+            nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', function() {
+                nav.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

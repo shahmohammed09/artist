@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Evelyn Reed - Contemporary Artist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --primary: #2a0d2d;
+            --secondary: #e6d3a3;
+            --accent: #c93a5a;
+            --light: #f8f5f0;
+            --dark: #1a1a1a;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --border: 1px solid rgba(230, 211, 163, 0.2);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        a {
+            text-decoration: none;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        a:hover {
+            color: var(--accent);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            background: rgba(248, 245, 240, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover:after,
+        nav ul li a.active:after {
+            width: 100%;
+        }
+        
+        /* Page Hero */
+        .page-hero {
+            background: linear-gradient(135deg, rgba(42, 13, 45, 0.9), rgba(26, 26, 26, 0.8)), 
+                        url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3') center/cover;
+            padding: 150px 0 80px;
+            margin-top: 70px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(230, 211, 163, 0.1) 0%, transparent 70%);
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .page-hero h1 {
+            color: white;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .page-hero p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.3rem;
+            max-width: 600px;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Main Biography Section */
+        .biography-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .bio-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+            align-items: start;
+        }
+        
+        .bio-image {
+            position: sticky;
+            top: 100px;
+        }
+        
+        .bio-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+        
+        .bio-content h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+        
+        .bio-content h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+            margin-top: 15px;
+        }
+        
+        .bio-content p {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+        }
+        
+        .bio-quote {
+            background: linear-gradient(135deg, var(--light), white);
+            padding: 30px;
+            border-left: 4px solid var(--accent);
+            margin: 40px 0;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .bio-quote::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 80px;
+            color: var(--accent);
+            opacity: 0.2;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Journey Timeline */
+        .journey-section {
+            padding: 100px 0;
+            background: var(--light);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 60px;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent), var(--primary));
+        }
+        
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 40px 40px 40px 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding: 40px 0 40px 40px;
+        }
+        
+        .timeline-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border: 4px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px rgba(201, 58, 90, 0.2);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -50px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -50px;
+        }
+        
+        .timeline-year {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        
+        .timeline-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        /* Skills & Expertise */
+        .skills-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .skill-card {
+            text-align: center;
+            padding: 40px 30px;
+            background: linear-gradient(135deg, var(--light), white);
+            border-radius: 8px;
+            transition: var(--transition);
+            border: var(--border);
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+        
+        .skill-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: white;
+            transition: var(--transition);
+        }
+        
+        .skill-card:hover .skill-icon {
+            background: var(--accent);
+            transform: rotate(360deg);
+        }
+        
+        .skill-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .skill-level {
+            margin-top: 20px;
+        }
+        
+        .skill-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--light);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            border-radius: 4px;
+            animation: progressBar 2s ease-out;
+        }
+        
+        @keyframes progressBar {
+            from { width: 0; }
+        }
+        
+        /* Awards & Recognition */
+        .awards-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, rgba(42, 13, 45, 0.03), rgba(248, 245, 240, 0.8));
+        }
+        
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .award-item {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .award-item::before {
+            content: '🏆';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 80px;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+        }
+        
+        .award-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .award-year {
+            display: inline-block;
+            padding: 5px 15px;
+            background: var(--accent);
+            color: white;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .award-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .award-org {
+            color: #666;
+            font-style: italic;
+        }
+        
+        /* Education Section */
+        .education-section {
+            padding: 100px 0;
+            background: var(--light);
+        }
+        
+        .education-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .edu-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .edu-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .edu-header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            padding: 30px;
+            color: white;
+        }
+        
+        .edu-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .edu-header p {
+            opacity: 0.9;
+        }
+        
+        .edu-body {
+            padding: 30px;
+        }
+        
+        .edu-body ul {
+            list-style: none;
+        }
+        
+        .edu-body ul li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            color: #666;
+        }
+        
+        .edu-body ul li:before {
+            content: '✓';
+            color: var(--accent);
+            margin-right: 10px;
+            font-weight: 700;
+        }
+        
+        /* Philosophy Section */
+        .philosophy-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, rgba(42, 13, 45, 0.95), rgba(26, 26, 26, 0.9)), 
+                        url('https://images.unsplash.com/photo-1513364776144-60967b0f800f?ixlib=rb-4.0.3') center/cover fixed;
+            color: white;
+            text-align: center;
+        }
+        
+        .philosophy-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .philosophy-content h2 {
+            font-size: 3rem;
+            margin-bottom: 40px;
+        }
+        
+        .philosophy-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        
+        .philosophy-quote {
+            font-size: 1.8rem;
+            font-style: italic;
+            margin: 50px 0;
+            padding: 30px;
+            border-left: 4px solid var(--accent);
+            border-right: 4px solid var(--accent);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--light);
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo span {
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links h3 {
+            color: var(--light);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+        }
+        
+        .footer-links ul li a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 3rem;
+            }
+            
+            .bio-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                width: 100%;
+                left: 0;
+                padding: 40px 0 40px 40px;
+            }
+            
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-content::before {
+                left: -30px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">A<span>LEX</span> JOHN</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="exhibitions.html">Exhibitions</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>About the Artist</h1>
+            <p>A journey through color, emotion, and the human experience</p>
+        </div>
+    </section>
+
+    <!-- Main Biography -->
+    <section class="biography-section">
+        <div class="container">
+            <div class="bio-container">
+                <div class="bio-image">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Evelyn Reed">
+                </div>
+                <div class="bio-content">
+                    <h2>Alex John</h2>
+                    <p>Born in San Francisco in 1985, Evelyn Reed has emerged as one of the most compelling voices in contemporary abstract expressionism. Her work, characterized by bold color palettes and emotional depth, explores the intersection of human consciousness and natural phenomena.</p>
+                    
+                    <p>Reed's artistic journey began in childhood, influenced by her mother, a ceramicist, and her father, a jazz musician. This unique blend of tactile artistry and rhythmic expression profoundly shaped her approach to visual art. After completing her BFA at the California Institute of the Arts and MFA at the Rhode Island School of Design, Reed spent two transformative years in Japan studying traditional ink painting techniques.</p>
+
+                    <div class="bio-quote">
+                        "Art is not just what we see, but what we make others see. It's a bridge between the tangible and the ethereal, the known and the mysterious."
+                    </div>
+
+                    <p>Her breakthrough came in 2015 with the solo exhibition "Whispers of the Void" at the Museum of Contemporary Art in Los Angeles. The show, featuring large-scale abstract paintings that seemed to pulse with life, established Reed as a force in the contemporary art world. Critics praised her ability to create works that were both intellectually rigorous and emotionally accessible.</p>
+
+                    <p>Today, Reed's works are held in prestigious collections worldwide, including the Museum of Modern Art in New York, the Tate Modern in London, and the National Gallery of Australia. She continues to push boundaries, recently incorporating sustainable materials and exploring the relationship between art and environmental consciousness.</p>
+
+                    <p>When not in her Brooklyn studio, Reed teaches masterclasses at various art institutions and mentors emerging artists through her nonprofit organization, "Canvas Without Borders." Her commitment to making art accessible to all has led to numerous community projects and public installations that transform urban spaces into galleries of hope and beauty.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Artistic Journey Timeline -->
+    <section class="journey-section">
+        <div class="container">
+            <h2 class="section-title">Artistic Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">1985</div>
+                        <h3 class="timeline-title">Born in San Francisco</h3>
+                        <p>Grew up surrounded by art and music in a creative household</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2007</div>
+                        <h3 class="timeline-title">BFA from CalArts</h3>
+                        <p>Graduated with honors, focusing on abstract expressionism</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2009</div>
+                        <h3 class="timeline-title">MFA from RISD</h3>
+                        <p>Developed signature style combining Eastern and Western techniques</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2010-2012</div>
+                        <h3 class="timeline-title">Japan Residency</h3>
+                        <p>Studied traditional ink painting and Zen philosophy in Kyoto</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2015</div>
+                        <h3 class="timeline-title">Breakthrough Exhibition</h3>
+                        <p>"Whispers of the Void" at MOCA Los Angeles</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2018</div>
+                        <h3 class="timeline-title">International Recognition</h3>
+                        <p>Venice Biennale participation and Guggenheim Fellowship</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2020</div>
+                        <h3 class="timeline-title">Canvas Without Borders</h3>
+                        <p>Founded nonprofit for art education in underserved communities</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2023</div>
+                        <h3 class="timeline-title">Sustainable Art Movement</h3>
+                        <p>Pioneering eco-conscious art practices and materials</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills & Expertise -->
+    <section class="skills-section">
+        <div class="container">
+            <h2 class="section-title">Skills & Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon"></div>
+                    <h3>Oil Painting</h3>
+                    <p>Master of traditional and contemporary oil techniques, creating rich textures and luminous colors</p>
+                    <div class="skill-level">
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 95%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon"></div>
+                    <h3>Mixed Media</h3>
+                    <p>Innovative combinations of materials including paper, fabric, and found objects</p>
+                    <div class="skill-level">
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon"></div>
+                    <h3>Watercolor & Ink</h3>
+                    <p>Fluid techniques inspired by Eastern traditions merged with Western expressionism</p>
+                    <div class="skill-level">
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon"></div>
+                    <h3>Digital Art</h3>
+                    <p>Contemporary digital techniques for prints and multimedia installations</p>
+                    <div class="skill-level">
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon"></div>
+                    <h3>Sculpture</h3>
+                    <p>Three-dimensional works in bronze, wood, and recycled materials</p>
+                    <div class="skill-level">
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon"></div>
+                    <h3>Installation Art</h3>
+                    <p>Large-scale immersive environments that transform spaces</p>
+                    <div class="skill-level">
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 88%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards & Recognition -->
+    <section class="awards-section">
+        <div class="container">
+            <h2 class="section-title">Awards & Recognition</h2>
+            <div class="awards-grid">
+                <div class="award-item">
+                    <div class="award-year">2023</div>
+                    <h3 class="award-title">Turner Prize Nominee</h3>
+                    <p class="award-org">Tate Britain, London</p>
+                </div>
+                <div class="award-item">
+                    <div class="award-year">2022</div>
+                    <h3 class="award-title">Best Contemporary Artist</h3>
+                    <p class="award-org">ArtReview Power 100</p>
+                </div>
+                <div class="award-item">
+                    <div class="award-year">2021</div>
+                    <h3 class="award-title">National Arts Award</h3>
+                    <p class="award-org">Americans for the Arts</p>
+                </div>
+                <div class="award-item">
+                    <div class="award-year">2020</div>
+                    <h3 class="award-title">Joan Mitchell Fellowship</h3>
+                    <p class="award-org">Joan Mitchell Foundation</p>
+                </div>
+                <div class="award-item">
+                    <div class="award-year">2018</div>
+                    <h3 class="award-title">Guggenheim Fellowship</h3>
+                    <p class="award-org">John Simon Guggenheim Foundation</p>
+                </div>
+                <div class="award-item">
+                    <div class="award-year">2016</div>
+                    <h3 class="award-title">Pollock-Krasner Grant</h3>
+                    <p class="award-org">Pollock-Krasner Foundation</p>
+                </div>
+                <div class="award-item">
+                    <div class="award-year">2015</div>
+                    <h3 class="award-title">Excellence in Visual Arts</h3>
+                    <p class="award-org">California Arts Council</p>
+                </div>
+                <div class="award-item">
+                    <div class="award-year">2013</div>
+                    <h3 class="award-title">Emerging Artist Award</h3>
+                    <p class="award-org">Art in America</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section class="education-section">
+        <div class="container">
+            <h2 class="section-title">Education & Training</h2>
+            <div class="education-cards">
+                <div class="edu-card">
+                    <div class="edu-header">
+                        <h3>Rhode Island School of Design</h3>
+                        <p>Master of Fine Arts | 2007-2009</p>
+                    </div>
+                    <div class="edu-body">
+                        <ul>
+                            <li>Concentration in Painting and Printmaking</li>
+                            <li>Thesis: "The Language of Absence"</li>
+                            <li>Graduate Teaching Assistant</li>
+                            <li>Dean's List, All Semesters</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="edu-card">
+                    <div class="edu-header">
+                        <h3>California Institute of the Arts</h3>
+                        <p>Bachelor of Fine Arts | 2003-2007</p>
+                    </div>
+                    <div class="edu-body">
+                        <ul>
+                            <li>Major in Fine Arts, Minor in Art History</li>
+                            <li>Summa Cum Laude Graduate</li>
+                            <li>Student Exhibition Curator</li>
+                            <li>Herb Alpert Award Recipient</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="edu-card">
+                    <div class="edu-header">
+                        <h3>Kyoto Traditional Arts Academy</h3>
+                        <p>Artist Residency | 2010-2012</p>
+                    </div>
+                    <div class="edu-body">
+                        <ul>
+                            <li>Traditional Japanese Ink Painting</li>
+                            <li>Zen Philosophy and Aesthetics</li>
+                            <li>Calligraphy and Seal Carving</li>
+                            <li>Cultural Exchange Fellowship</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Artistic Philosophy -->
+    <section class="philosophy-section">
+        <div class="container">
+            <div class="philosophy-content">
+                <h2>Artistic Philosophy</h2>
+                <p>My work is an exploration of the liminal spaces between consciousness and dream, between the physical and the metaphysical. I believe that art should not merely represent reality but should create new realities—spaces where viewers can encounter parts of themselves they didn't know existed.</p>
+                
+                <div class="philosophy-quote">
+                    "Every brushstroke is a meditation, every color a prayer, every canvas a portal to the infinite possibilities of human emotion."
+                </div>
+                
+                <p>Through my practice, I seek to dissolve the boundaries between artist and viewer, creating works that complete themselves in the act of being observed. The canvas becomes a mirror, reflecting not just images but the very essence of what it means to be human in our complex, beautiful, and often contradictory world.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="footer-logo">ART<span>REED</span></div>
+                    <p>Contemporary visual artist exploring the emotional landscapes of human experience.</p>
+                    <div class="social-links">
+                        <a href="#">IG</a>
+                        <a href="#">TW</a>
+                        <a href="#">FB</a>
+                        <a href="#">PI</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="exhibitions.html">Exhibitions</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Information</h3>
+                    <ul>
+                        <li><a href="#">Press Kit</a></li>
+                        <li><a href="#">CV Download</a></li>
+                        <li><a href="#">Commission Work</a></li>
+                        <li><a href="#">Art Prints</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="mailto:evelyn@artreed.com">evelyn@artreed.com</a></li>
+                        <li><a href="tel:+12125557890">+1 (212) 555-7890</a></li>
+                        <li><a href="#">Brooklyn Studio, NY</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Evelyn Reed. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
